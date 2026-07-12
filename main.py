@@ -7,7 +7,7 @@ scaler=joblib.load('heart_scaler.pkl')
 expected_columns=joblib.load('heart_columns.pkl')
 
 st.title('heart stroke predicion')
-st.markdown('provide the folloeing details')
+st.markdown('provide the following details')
 
 age=st.slider('AGE',18,100,40)
 sex=st.selectbox('SEX',['M','F'])
@@ -50,6 +50,6 @@ if st.button('Predict'):
     prediction=model.predict(scaled_input)[0]
 
     if prediction ==1:
-        st.error('⚠️ HIGH RISK OF HEAR DISEASE')
+        st.error('⚠️ HIGH RISK OF HEART DISEASE')
     else:
         st.success('✅ LOW RISK OF HEART DISEASE')
